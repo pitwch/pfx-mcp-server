@@ -1,6 +1,6 @@
 {
   "name": "pfx-mcp-server",
-  "version": "1.1.13",
+  "version": "1.1.14",
   "description": "MCP Server for Forterro Proffix Px5 ERP",
   "main": "mcp-http-bridge.js",
   "bin": {
@@ -8,7 +8,8 @@
   },
   "scripts": {
     "sync:bridge": "node scripts/build-mcpb.js sync",
-    "build:mcpb": "node scripts/build-mcpb.js"
+    "build:mcpb": "node scripts/build-mcpb.js",
+    "test": "node --test"
   },
   "keywords": [
     "mcp",

@@ -19,7 +19,7 @@ Der pfx MCP Server (lokale Bridge in diesem Repo):
 - **Verbindet** sich nur mit `mcp.pfx.ch`
 - **Leitet** API-Key und Proffix-Credentials als HTTP-Header an mcp.pfx.ch weiter
 - **Speichert keine Geschäftsdaten** lokal
-- **Liest keine lokalen Dateien** außer dem Script selbst
+- **Liest keine lokalen Dateien** ausser dem Script selbst
 - **Schreibt** standardmässig nur nach stderr; optional in eine Log-Datei, wenn `PFX_MCP_LOG_FILE` gesetzt ist
 - **Ändert nichts** an deinem System
 

@@ -1,13 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "ch.pfx/mcp-server",
-  "description": "MCP Server für Forterro Proffix Px5 ERP",
+  "title": "Proffix Px5",
+  "description": "Connect AI assistants to Forterro Proffix Px5.",
+  "websiteUrl": "https://mcp.pfx.ch",
   "homepage": "https://mcp.pfx.ch",
   "repository": {
     "url": "https://github.com/pitwch/pfx-mcp-server",
     "source": "github"
   },
-  "version": "1.1.13",
+  "version": "1.1.14",
   "remotes": [
     {
       "type": "streamable-http",
