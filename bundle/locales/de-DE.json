@@ -5,7 +5,7 @@
   "user_config": {
     "api_key": {
       "title": "API Key",
-      "description": "Dein pfx MCP Server API Key (kostenlos unter https://mcp.pfx.ch/request-api-key.html)"
+      "description": "Dein pfx-API-Key, ohne Bearer. Sie erhalten ihn auf https://mcp.pfx.ch"
     },
     "proffix_username": {
       "title": "Proffix Benutzername",

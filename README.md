@@ -1,52 +1,63 @@
-# pfx MCP Server für Forterro Proffix Px5
+# pfx MCP Server for Forterro Proffix Px5
 
-**Deutsch** · [English](README.en.md)
+**English** · [Deutsch](README.de.md)
 
-Verbinden Sie Claude, Cursor und andere KI-Assistenten mit Ihrem Proffix Px5.
+pfx MCP connects an assistant such as Claude, Cursor, or ChatGPT to your Forterro Proffix Px5. You ask in ordinary language. The assistant reads or updates that Proffix through the hosted service at [mcp.pfx.ch](https://mcp.pfx.ch).
 
 ```text
-KI-Assistent → pfx MCP → Ihr Proffix
+Assistant → pfx MCP (mcp.pfx.ch) → your Proffix
 ```
 
-Dafür brauchen Sie einen [API-Key](https://mcp.pfx.ch/request-api-key.html) und die REST-Zugangsdaten Ihres Proffix (Adresse, Port, Datenbank, Benutzer, Passwort).
+This repository is the public client bridge and the packages for those assistants. The server runs on mcp.pfx.ch. You do not install Proffix into the assistant.
 
 Version **1.1.13** · Node.js **18+** · [MIT](LICENSE)
 
-## Installation
+## Start
 
-### Claude Desktop
+You need two things:
 
-1. [pfx-mcp-server.mcpb](https://github.com/pitwch/pfx-mcp-server/releases/latest/download/pfx-mcp-server.mcpb) herunterladen.
-2. In Claude: Einstellungen → Erweiterungen → Erweiterte Einstellungen → Erweiterung installieren… → Datei wählen.
-3. API-Key und Proffix-Zugangsdaten eintragen.
-4. Claude neu starten. Zum Beispiel: „Zeige Adressen aus Zürich.“
+1. A pfx API key. Get it at [mcp.pfx.ch](https://mcp.pfx.ch).
+2. The REST login of your Proffix: address, port (usually `11011`), database, user, and password or login token.
 
-### Claude Code
+Connect one client below, then try: “Show addresses in Zurich.”
+
+### Claude on the web, or Claude Code (remote)
+
+The remote connector signs you in on mcp.pfx.ch. The plugin stores no password.
 
 ```bash
 claude plugin marketplace add pitwch/pfx-mcp-server
-claude plugin install pfx-mcp-server@pfx-mcp-server
+claude plugin install pfx-mcp-remote@pfx-mcp-server
 ```
 
-Claude fragt nach dem API-Key und den Proffix-Zugangsdaten.
+You can also add `https://mcp.pfx.ch/api/chatgpt/mcp` as a custom connector. Claude opens the sign-in page.
 
-### Cursor, Gemini CLI und andere Clients
+### Claude Desktop
 
-[mcp-http-bridge.js](mcp-http-bridge.js) aus diesem Repo verwenden. Weitere Clients: [mcp.pfx.ch/ai-clients.html](https://mcp.pfx.ch/ai-clients.html).
+1. Download [pfx-mcp-server.mcpb](https://github.com/pitwch/pfx-mcp-server/releases/latest/download/pfx-mcp-server.mcpb).
+2. In Claude: Settings → Extensions → Advanced settings → Install extension… → choose the file.
+3. Enter the API key and your Proffix login. The key field is the key only, without `Bearer`.
+4. Restart Claude.
+
+Claude Desktop may show a warning during install. [SECURITY_INFO.md](SECURITY_INFO.md) explains what the bridge actually does.
+
+### Cursor, Gemini CLI, and other local clients
+
+Use [mcp-http-bridge.js](mcp-http-bridge.js) from this repository. More clients: [mcp.pfx.ch/ai-clients.html](https://mcp.pfx.ch/ai-clients.html).
 
 ```json
 {
   "mcpServers": {
     "pfx-mcp": {
       "command": "node",
-      "args": ["C:\\pfad\\zu\\mcp-http-bridge.js", "https://mcp.pfx.ch/api/server"],
+      "args": ["C:\\path\\to\\mcp-http-bridge.js", "https://mcp.pfx.ch/api/server"],
       "env": {
-        "HTTP_AUTHORIZATION": "Bearer IHR_API_KEY",
+        "HTTP_AUTHORIZATION": "Bearer YOUR_API_KEY",
         "PROFFIX_USERNAME": "rest-user",
-        "PROFFIX_PASSWORD": "rest-passwort",
-        "PROFFIX_URL": "https://ihr-proffix.example",
+        "PROFFIX_PASSWORD": "rest-password",
+        "PROFFIX_URL": "https://your-proffix.example",
         "PROFFIX_PORT": "11011",
-        "PROFFIX_DATABASE": "IHRE_DB",
+        "PROFFIX_DATABASE": "YOUR_DB",
         "RESPONSE_FORMAT": "json"
       }
     }
@@ -54,42 +65,95 @@ Claude fragt nach dem API-Key und den Proffix-Zugangsdaten.
 }
 ```
 
-Unter macOS und Linux den Pfad in `args` anpassen. Wer einen Login-Token nutzt, lässt `PROFFIX_USERNAME` leer und setzt den Token als `PROFFIX_PASSWORD`.
+On macOS and Linux, change the path in `args`. With a login token, leave `PROFFIX_USERNAME` empty and put the token in `PROFFIX_PASSWORD`.
+
+### Claude Code (local bridge)
+
+```bash
+claude plugin marketplace add pitwch/pfx-mcp-server
+claude plugin install pfx-mcp-server@pfx-mcp-server
+```
+
+Node.js 18 or newer must be on `PATH`. Claude asks for the API key and the Proffix login.
 
 ### ChatGPT
 
-Plugin-Paket (aktuellste Version): [pfx-proffix-chatgpt.zip](https://github.com/pitwch/pfx-mcp-server/raw/main/downloads/pfx-proffix-chatgpt.zip) — bei veraltetem CDN-Cache: [pfx-proffix-chatgpt-0.2.5.zip](https://github.com/pitwch/pfx-mcp-server/raw/main/downloads/pfx-proffix-chatgpt-0.2.5.zip)
+Plugin package (latest): [pfx-proffix-chatgpt.zip](https://github.com/pitwch/pfx-mcp-server/raw/main/downloads/pfx-proffix-chatgpt.zip). If a CDN serves an older build, use [pfx-proffix-chatgpt-0.2.5.zip](https://github.com/pitwch/pfx-mcp-server/raw/main/downloads/pfx-proffix-chatgpt-0.2.5.zip).
 
-## Zugangsdaten
+ChatGPT’s own setup steps are on [the client page](https://mcp.pfx.ch/ai-clients.html).
 
-| Angabe | Bedeutung |
+## API key and Proffix login
+
+| Field | Meaning |
 | --- | --- |
-| API-Key | Key von [mcp.pfx.ch](https://mcp.pfx.ch/request-api-key.html), im Feld mit `Bearer ` davor |
-| `PROFFIX_URL` | Adresse Ihres Proffix |
-| `PROFFIX_PORT` | REST-Port, meist `11011` |
-| `PROFFIX_DATABASE` | Datenbank / Mandant |
-| `PROFFIX_USERNAME` | Benutzer |
-| `PROFFIX_PASSWORD` | Passwort oder Login-Token |
-| `RESPONSE_FORMAT` | `json` oder `toon` (optional, Standard ist `json`) |
+| API key | From [mcp.pfx.ch](https://mcp.pfx.ch). The bridge sends `Authorization: Bearer <key>`. In Claude Desktop, enter the key only. |
+| `PROFFIX_URL` | Address of your Proffix |
+| `PROFFIX_PORT` | REST port, usually `11011` |
+| `PROFFIX_DATABASE` | Database / company |
+| `PROFFIX_USERNAME` | User. Empty when you use a login token. |
+| `PROFFIX_PASSWORD` | Password or login token |
+| `RESPONSE_FORMAT` | `json` or `toon` (optional, default `json`) |
 
-`toon` ist eine kürzere Darstellung derselben Daten. Pro Abfrage kann `format` das Format einzeln setzen.
+`toon` is a shorter rendering of the same data. One call can still set `format` on its own.
 
-## Beispiele
+The key and the password stay in the client configuration or on the sign-in page. Do not paste them into the chat.
 
-- „Zeige offene Debitoren.“
-- „Suche Artikel mit Laptop im Namen.“
-- „Welche Adressen haben sich diese Woche geändert?“
+## Tools
 
-Abgedeckt sind unter anderem Adressen, Artikel, Lager, Debitoren, Kreditoren, Aufträge und Listen.
+After the client connects, it lists the tools the hosted server offers. Examples:
 
-## Hilfe
+- “Show open debtors.”
+- “Search articles with laptop in the name.”
+- “Which addresses changed this week?”
 
-- [mcp.pfx.ch](https://mcp.pfx.ch)
-- [API-Key anfordern](https://mcp.pfx.ch/request-api-key.html)
-- [Verbindung testen](https://mcp.pfx.ch/debug.html)
-- [Server-Version](https://mcp.pfx.ch/api/version)
+That covers addresses, articles, stock, debtors, creditors, orders, and lists, among other things. The usual tools are named `px_*`. Older `proffix_*` tools need the header `X-Legacy-Mode: 1`.
+
+Reads, creates, updates, and deletes follow the rights of the Proffix user you connect. Confirm creates, updates, and deletes before the assistant runs them.
+
+## Security
+
+The bridge in this repository:
+
+- Talks only to the server URL you set (default `https://mcp.pfx.ch/api/server`)
+- Forwards the API key and the Proffix login as HTTP headers
+- Does not store Proffix records
+- Logs to stderr, and to a file only when `PFX_MCP_LOG_FILE` is set
+
+[SECURITY_INFO.md](SECURITY_INFO.md) covers the Claude Desktop install warning.
+
+## Privacy
+
+Privacy policy: [https://mcp.pfx.ch/datenschutz.html](https://mcp.pfx.ch/datenschutz.html) (same text at [https://mcp.pfx.ch/privacy](https://mcp.pfx.ch/privacy)).
+
+What this bridge sends to mcp.pfx.ch:
+
+- The API key
+- Proffix address, port, database, user, and password or login token
+- The assistant’s tool request
+
+What this bridge does not send: local files, browser data, or other programs. It keeps no copy of the Proffix reply.
+
+The hosted service describes collection, use, recipients, retention, and a contact address in the privacy policy. Terms: [https://mcp.pfx.ch/nutzungsbedingungen.html](https://mcp.pfx.ch/nutzungsbedingungen.html) ([https://mcp.pfx.ch/terms](https://mcp.pfx.ch/terms)).
+
+## Self-hosting and the bridge
+
+This repository contains the stdio bridge and the client packages. It does not contain the hosted Proffix MCP implementation.
+
+The bridge reads JSON-RPC from stdin and `POST`s each message to the server URL. The default is `https://mcp.pfx.ch/api/server`. Pass another URL as the first argument, or set `MCP_SERVER_URL`, when you run a compatible endpoint yourself.
+
+```bash
+node mcp-http-bridge.js https://mcp.pfx.ch/api/server
+```
+
+How to build the Claude Desktop package: [README-BUILD.md](README-BUILD.md).
+
+## Help
+
+- [mcp.pfx.ch](https://mcp.pfx.ch) — product site and API key
+- [Client setup](https://mcp.pfx.ch/ai-clients.html)
+- [Test the connection](https://mcp.pfx.ch/debug.html)
+- [Support](https://mcp.pfx.ch/support)
 - [support@pfx.ch](mailto:support@pfx.ch)
-
-Bei der Installation in Claude Desktop kann eine Warnung erscheinen. Was sie bedeutet, steht in [SECURITY_INFO.md](SECURITY_INFO.md). Logs gehen standardmässig nach stderr; optional Datei-Log über `PFX_MCP_LOG_FILE`.
-
-MCPB selbst bauen: [README-BUILD.md](README-BUILD.md).
+- Security: [security@pfx.ch](mailto:security@pfx.ch)
+- [Server version](https://mcp.pfx.ch/api/version)
+- [GitHub issues](https://github.com/pitwch/pfx-mcp-server/issues)

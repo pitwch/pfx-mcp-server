@@ -19,7 +19,7 @@
     "api_key": {
       "type": "string",
       "title": "API Key",
-      "description": "Required. pfx MCP API key only, without the Bearer prefix. Request one at https://mcp.pfx.ch/request-api-key.html",
+      "description": "Required. pfx API key only, without the Bearer prefix. Get it at https://mcp.pfx.ch",
       "sensitive": true,
       "required": true
     },
