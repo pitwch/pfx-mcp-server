@@ -10,7 +10,7 @@ Assistant → pfx MCP (mcp.pfx.ch) → your Proffix
 
 This repository is the public client bridge and the packages for those assistants. The server runs on mcp.pfx.ch. You do not install Proffix into the assistant.
 
-Version **1.1.13** · Node.js **18+** · [MIT](LICENSE)
+Version **1.1.14** · Node.js **18+** · [MIT](LICENSE)
 
 ## Start
 

@@ -31,7 +31,7 @@ const QUOTA_SITE_URL = 'https://mcp.pfx.ch';
 
 /**
  * Shown when the hosted quota for this API key is used up.
- * States the quota fact and the site. Does not state prices.
+ * Names the quota and links to the site. No amounts.
  */
 const QUOTA_MESSAGE =
   'The quota for this pfx API key is used up. See ' + QUOTA_SITE_URL + '. ' +
