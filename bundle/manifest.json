@@ -3,8 +3,8 @@
   "name": "pfx-mcp-server",
   "display_name": "Proffix Px5 MCP Server",
   "description": "Connect AI assistants to your Forterro Proffix Px5 ERP system via MCP protocol",
-  "long_description": "The Proffix Px5 MCP Server enables AI assistants like Claude to communicate directly with your Proffix ERP system. Access addresses, articles, orders and other Proffix functions without leaving the ERP system. All data is securely transmitted via your own Proffix REST API. Supports both JSON and TOON (AI-optimized) response formats.",
-  "version": "1.1.14",
+  "long_description": "The Proffix Px5 MCP Server enables AI assistants like Claude to communicate directly with your Proffix ERP system. Access addresses, articles, orders and other Proffix functions without leaving the ERP system. All data is securely transmitted via your own Proffix REST API. Supports hosted mcp.pfx.ch and self-hosted Go servers. Supports both JSON and TOON (AI-optimized) response formats.",
+  "version": "1.1.15",
   "icon": "icon.png",
   "author": {
     "name": "pfx.ch",
@@ -26,7 +26,8 @@
     "business",
     "crm",
     "accounting",
-    "px5"
+    "px5",
+    "selfhost"
   ],
   "server": {
     "type": "node",
@@ -35,7 +36,7 @@
       "command": "node",
       "args": [
         "${__dirname}/mcp-http-bridge.js",
-        "https://mcp.pfx.ch/api/server"
+        "${user_config.server_url}"
       ],
       "env": {
         "HTTP_AUTHORIZATION": "Bearer ${user_config.api_key}",
@@ -44,17 +45,32 @@
         "PROFFIX_URL": "${user_config.proffix_url}",
         "PROFFIX_PORT": "${user_config.proffix_port}",
         "PROFFIX_DATABASE": "${user_config.proffix_database}",
-        "RESPONSE_FORMAT": "${user_config.response_format}"
+        "RESPONSE_FORMAT": "${user_config.response_format}",
+        "PFX_LICENSE": "${user_config.pfx_license}"
       }
     }
   },
   "user_config": {
+    "server_url": {
+      "type": "string",
+      "title": "MCP Server URL",
+      "description": "Hosted default, or self-hosted Go e.g. http://127.0.0.1:9080/api/server",
+      "required": false,
+      "default": "https://mcp.pfx.ch/api/server"
+    },
     "api_key": {
       "type": "string",
       "title": "API Key",
-      "description": "Your pfx API key, without the Bearer prefix. Get it at https://mcp.pfx.ch",
+      "description": "Hosted key from https://mcp.pfx.ch or self-hosted instance apiKey, without the Bearer prefix.",
       "sensitive": true,
       "required": true
+    },
+    "pfx_license": {
+      "type": "string",
+      "title": "Selfhost License (optional)",
+      "description": "Only for self-hosted Go without a process license: pfx1.… token (X-Pfx-License).",
+      "sensitive": true,
+      "required": false
     },
     "proffix_username": {
       "type": "string",

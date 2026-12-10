@@ -1,8 +1,8 @@
 {
   "name": "pfx-mcp-server",
   "displayName": "Proffix Px5 (pfx-mcp)",
-  "version": "1.1.14",
-  "description": "Connect Claude Code to Forterro Proffix Px5 through pfx-mcp. A pfx MCP API key is required, plus your Proffix REST credentials. The key is sent as Bearer to https://mcp.pfx.ch/api/server and is never optional.",
+  "version": "1.1.15",
+  "description": "Connect Claude Code to Forterro Proffix Px5 through pfx-mcp (hosted mcp.pfx.ch or a self-hosted Go server). Requires an API key and Proffix REST credentials.",
   "author": {
     "name": "Pedrett IT+Web AG",
     "url": "https://mcp.pfx.ch"
@@ -10,18 +10,32 @@
   "homepage": "https://mcp.pfx.ch",
   "repository": "https://github.com/pitwch/pfx-mcp-server",
   "license": "MIT",
-  "keywords": ["proffix", "erp", "mcp", "px5"],
+  "keywords": ["proffix", "erp", "mcp", "px5", "selfhost"],
   "documentationUrl": "https://mcp.pfx.ch",
   "supportUrl": "https://mcp.pfx.ch/#kontakt",
   "privacyPolicyUrl": "https://mcp.pfx.ch/datenschutz.html",
   "termsOfServiceUrl": "https://mcp.pfx.ch/nutzungsbedingungen.html",
   "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "MCP Server URL",
+      "description": "Default: hosted cloud. For self-hosted Go use e.g. http://127.0.0.1:9080/api/server",
+      "required": false,
+      "default": "https://mcp.pfx.ch/api/server"
+    },
     "api_key": {
       "type": "string",
       "title": "API Key",
-      "description": "Required. pfx API key only, without the Bearer prefix. Get it at https://mcp.pfx.ch",
+      "description": "Required. Hosted key from https://mcp.pfx.ch or the apiKey of your self-hosted instance (no Bearer prefix).",
       "sensitive": true,
       "required": true
+    },
+    "pfx_license": {
+      "type": "string",
+      "title": "Selfhost License (optional)",
+      "description": "Only for self-hosted Go without a process license file: pfx1.… token (sent as X-Pfx-License).",
+      "sensitive": true,
+      "required": false
     },
     "proffix_username": {
       "type": "string",

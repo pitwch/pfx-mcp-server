@@ -10,7 +10,7 @@ Assistant → pfx MCP (mcp.pfx.ch) → your Proffix
 
 This repository is the public client bridge and the packages for those assistants. The server runs on mcp.pfx.ch. You do not install Proffix into the assistant.
 
-Version **1.1.14** · Node.js **18+** · [MIT](LICENSE)
+Version **1.1.15** · Node.js **18+** · [MIT](LICENSE)
 
 ## Start
 
@@ -66,6 +66,32 @@ Use [mcp-http-bridge.js](mcp-http-bridge.js) from this repository. More clients:
 ```
 
 On macOS and Linux, change the path in `args`. With a login token, leave `PROFFIX_USERNAME` empty and put the token in `PROFFIX_PASSWORD`.
+
+### Self-hosted Go (same Mac / LAN)
+
+Point the local bridge at your Go instance. Use the instance `apiKey`; set `PFX_LICENSE` when the process has no license file:
+
+```json
+{
+  "mcpServers": {
+    "pfx-mcp-selfhost": {
+      "command": "node",
+      "args": ["C:\\path\\to\\mcp-http-bridge.js", "http://127.0.0.1:9080/api/server"],
+      "env": {
+        "HTTP_AUTHORIZATION": "Bearer LOCAL_API_KEY",
+        "PFX_LICENSE": "pfx1.…",
+        "PROFFIX_USERNAME": "rest-user",
+        "PROFFIX_PASSWORD": "rest-password",
+        "PROFFIX_URL": "https://your-proffix.example",
+        "PROFFIX_PORT": "11011",
+        "PROFFIX_DATABASE": "YOUR_DB"
+      }
+    }
+  }
+}
+```
+
+Claude Desktop/Code plugins expose **MCP Server URL** and optional **Selfhost License**. Remote Claude and ChatGPT stay cloud-only (OAuth on mcp.pfx.ch).
 
 ### Claude Code (local bridge)
 

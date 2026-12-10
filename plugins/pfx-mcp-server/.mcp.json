@@ -4,7 +4,7 @@
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/mcp-http-bridge.js",
-        "https://mcp.pfx.ch/api/server"
+        "${user_config.server_url}"
       ],
       "env": {
         "HTTP_AUTHORIZATION": "Bearer ${user_config.api_key}",
@@ -13,7 +13,8 @@
         "PROFFIX_URL": "${user_config.proffix_url}",
         "PROFFIX_PORT": "${user_config.proffix_port}",
         "PROFFIX_DATABASE": "${user_config.proffix_database}",
-        "RESPONSE_FORMAT": "${user_config.response_format}"
+        "RESPONSE_FORMAT": "${user_config.response_format}",
+        "PFX_LICENSE": "${user_config.pfx_license}"
       }
     }
   }
