@@ -1,19 +1,68 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ch.pfx/mcp-server",
   "title": "Proffix Px5",
-  "description": "Connect AI assistants to Forterro Proffix Px5.",
+  "description": "Connect AI assistants to Forterro Proffix Px5 (hosted or self-hosted).",
   "websiteUrl": "https://mcp.pfx.ch",
   "homepage": "https://mcp.pfx.ch",
   "repository": {
     "url": "https://github.com/pitwch/pfx-mcp-server",
     "source": "github"
   },
-  "version": "1.1.14",
+  "version": "1.1.16",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.pfx.ch/api/server"
+      "url": "https://mcp.pfx.ch/api/server",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <pfx API key from https://mcp.pfx.ch>",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "X-Proffix-Url",
+          "description": "Proffix server base URL",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X-Proffix-Port",
+          "description": "Proffix REST API port (often 11011)",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X-Proffix-Database",
+          "description": "Proffix database / mandant name",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X-Proffix-Username",
+          "description": "Proffix REST username (empty if using login token)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "X-Proffix-Password",
+          "description": "Proffix REST password or login token",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/pitwch/pfx-mcp-server/releases/download/v1.1.16/pfx-mcp-server.mcpb",
+      "fileSha256": "640eb5c5117eb8627a4b899424678c3eba53869fadb6c82ab02dabd126b3c6fa",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.16"
     }
   ],
   "capabilities": {

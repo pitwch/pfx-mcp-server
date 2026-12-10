@@ -4,7 +4,7 @@
   "display_name": "Proffix Px5 MCP Server",
   "description": "Connect AI assistants to your Forterro Proffix Px5 ERP system via MCP protocol",
   "long_description": "The Proffix Px5 MCP Server enables AI assistants like Claude to communicate directly with your Proffix ERP system. Access addresses, articles, orders and other Proffix functions without leaving the ERP system. All data is securely transmitted via your own Proffix REST API. Supports hosted mcp.pfx.ch and self-hosted Go servers. Supports both JSON and TOON (AI-optimized) response formats.",
-  "version": "1.1.15",
+  "version": "1.1.16",
   "icon": "icon.png",
   "author": {
     "name": "pfx.ch",
@@ -68,7 +68,7 @@
     "pfx_license": {
       "type": "string",
       "title": "Selfhost License (optional)",
-      "description": "Only for self-hosted Go without a process license: pfx1.… token (X-Pfx-License).",
+      "description": "Only for self-hosted Go without a process license: pfx1.\u2026 token (X-Pfx-License).",
       "sensitive": true,
       "required": false
     },
@@ -110,7 +110,10 @@
       "description": "Default response format: 'json' (standard) or 'toon' (AI-optimized with natural language descriptions). Can be overridden per call.",
       "required": false,
       "default": "json",
-      "enum": ["json", "toon"]
+      "enum": [
+        "json",
+        "toon"
+      ]
     }
   },
   "localization": {

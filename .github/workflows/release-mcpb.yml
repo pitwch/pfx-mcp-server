@@ -117,12 +117,47 @@ jobs:
           
           # List contents of MCPB (it's a ZIP file)
           unzip -l dist/pfx-mcp-server.mcpb
+
+      - name: Patch server.json MCPB checksum
+        if: steps.check_tag.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+        run: |
+          SHA=$(openssl dgst -sha256 dist/pfx-mcp-server.mcpb | awk '{print $2}')
+          URL="https://github.com/pitwch/pfx-mcp-server/releases/download/v${VERSION}/pfx-mcp-server.mcpb"
+          python3 - <<PY
+          import json, os
+          version = os.environ["VERSION"]
+          sha = "${SHA}"
+          url = "${URL}"
+          path = "server.json"
+          with open(path, encoding="utf-8") as f:
+              data = json.load(f)
+          data["version"] = version
+          packages = data.setdefault("packages", [])
+          mcpb = None
+          for pkg in packages:
+              if pkg.get("registryType") == "mcpb":
+                  mcpb = pkg
+                  break
+          if mcpb is None:
+              mcpb = {"registryType": "mcpb", "transport": {"type": "stdio"}}
+              packages.append(mcpb)
+          mcpb["identifier"] = url
+          mcpb["fileSha256"] = sha
+          mcpb["transport"] = {"type": "stdio"}
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          print(f"server.json mcpb -> {url}")
+          print(f"fileSha256 -> {sha}")
+          PY
           
       - name: Create Git Tag
         if: steps.check_tag.outputs.exists == 'false'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "SP"
+          git config user.email "admin@pitw.ch"
           git tag -a "${{ steps.version.outputs.TAG }}" -m "Release ${{ steps.version.outputs.TAG }}"
           git push origin "${{ steps.version.outputs.TAG }}"
           
@@ -135,25 +170,18 @@ jobs:
           body: |
             ## Proffix Px5 MCP Server ${{ steps.version.outputs.VERSION }}
             
-            ### 📦 Installation Options
+            ### Installation
             
-            #### Option 1: One-Click Installation (Recommended)
+            #### Claude Desktop (MCPB)
             1. Download `pfx-mcp-server.mcpb` below
-            2. Double-click the file to install in Claude Desktop
-            3. Configure your Proffix credentials in the UI
+            2. Install in Claude Desktop and enter API key + Proffix credentials
             
-            #### Option 2: Manual Installation
-            See [README.md](https://github.com/pitwch/pfx-mcp-server#readme) for manual setup instructions.
+            #### Official MCP Registry
+            Remote: `https://mcp.pfx.ch/api/server` · Package: MCPB from this release
             
-            ### 🔗 Links
-            - **Documentation**: https://mcp.pfx.ch
-            - **API Key**: https://mcp.pfx.ch
-            - **Server Status**: https://mcp.pfx.ch/api/version
-            
-            ### 📋 What's Included
-            - MCP HTTP Bridge script
-            - Pre-configured manifest for Claude Desktop
-            - Support for 120+ Proffix Px5 endpoints
+            ### Links
+            - Documentation: https://mcp.pfx.ch
+            - Registry: https://registry.modelcontextprotocol.io
           files: |
             dist/pfx-mcp-server.mcpb
           draft: false
