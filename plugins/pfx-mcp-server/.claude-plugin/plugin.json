@@ -1,7 +1,7 @@
 {
   "name": "pfx-mcp-server",
   "displayName": "Proffix Px5 (pfx-mcp)",
-  "version": "1.1.15",
+  "version": "1.1.16",
   "description": "Connect Claude Code to Forterro Proffix Px5 through pfx-mcp (hosted mcp.pfx.ch or a self-hosted Go server). Requires an API key and Proffix REST credentials.",
   "author": {
     "name": "Pedrett IT+Web AG",
@@ -10,7 +10,13 @@
   "homepage": "https://mcp.pfx.ch",
   "repository": "https://github.com/pitwch/pfx-mcp-server",
   "license": "MIT",
-  "keywords": ["proffix", "erp", "mcp", "px5", "selfhost"],
+  "keywords": [
+    "proffix",
+    "erp",
+    "mcp",
+    "px5",
+    "selfhost"
+  ],
   "documentationUrl": "https://mcp.pfx.ch",
   "supportUrl": "https://mcp.pfx.ch/#kontakt",
   "privacyPolicyUrl": "https://mcp.pfx.ch/datenschutz.html",
@@ -33,7 +39,7 @@
     "pfx_license": {
       "type": "string",
       "title": "Selfhost License (optional)",
-      "description": "Only for self-hosted Go without a process license file: pfx1.… token (sent as X-Pfx-License).",
+      "description": "Only for self-hosted Go without a process license file: pfx1.\u2026 token (sent as X-Pfx-License).",
       "sensitive": true,
       "required": false
     },
