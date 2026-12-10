@@ -80,6 +80,8 @@ Point the local bridge at your Go instance. Use the instance `apiKey`; set `PFX_
       "env": {
         "HTTP_AUTHORIZATION": "Bearer LOCAL_API_KEY",
         "PFX_LICENSE": "pfx1.…",
+        "PFX_PROFILE_GROUPS": "Nord,Sued",
+        "PFX_PROFILE_GROUPS_EXCLUDE": "Demo",
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-password",
         "PROFFIX_URL": "https://your-proffix.example",

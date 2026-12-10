@@ -19,6 +19,8 @@
  *   PFX_MCP_LOG_FILE    - Optional path for file logging (stderr always on)
  *   MCP_SERVER_URL      - Default server when no argv URL is given
  *   PFX_LICENSE         - Optional selfhost license token (pfx1.… → X-Pfx-License)
+ *   PFX_PROFILE_GROUPS  - Optional include groups (comma) → X-Pfx-Profile-Groups
+ *   PFX_PROFILE_GROUPS_EXCLUDE - Optional exclude groups → X-Pfx-Profile-Groups-Exclude
  *
  * Cloud default: https://mcp.pfx.ch/api/server
  * Selfhost example: http://127.0.0.1:9080/api/server (+ PFX_LICENSE if needed)
@@ -164,6 +166,8 @@ function main() {
     database: process.env.PROFFIX_DATABASE || '',
     responseFormat: process.env.RESPONSE_FORMAT || '',
     license: process.env.PFX_LICENSE || process.env.HTTP_X_PFX_LICENSE || '',
+    profileGroups: process.env.PFX_PROFILE_GROUPS || '',
+    profileGroupsExclude: process.env.PFX_PROFILE_GROUPS_EXCLUDE || '',
     logFile: process.env.PFX_MCP_LOG_FILE || '',
     timeoutMs: 60_000
   };
@@ -210,7 +214,9 @@ function main() {
       'X-Proffix-Port': config.port,
       'X-Proffix-Database': config.database,
       'X-Response-Format': config.responseFormat,
-      'X-Pfx-License': config.license
+      'X-Pfx-License': config.license,
+      'X-Pfx-Profile-Groups': config.profileGroups,
+      'X-Pfx-Profile-Groups-Exclude': config.profileGroupsExclude
     };
 
     for (const [key, value] of Object.entries(optional)) {
