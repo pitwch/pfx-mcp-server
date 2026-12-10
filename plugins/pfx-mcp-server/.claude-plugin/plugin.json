@@ -65,9 +65,8 @@
     "proffix_port": {
       "type": "string",
       "title": "Proffix API Port",
-      "description": "Proffix REST port.",
-      "required": true,
-      "default": "11011"
+      "description": "Required. Port of your Proffix REST API instance (set at install).",
+      "required": true
     },
     "proffix_database": {
       "type": "string",

@@ -29,7 +29,7 @@
         },
         {
           "name": "X-Proffix-Port",
-          "description": "Proffix REST API port (often 11011)",
+          "description": "Proffix REST API port (set when the REST API instance was installed)",
           "isRequired": true,
           "isSecret": false
         },

@@ -17,7 +17,7 @@ Version **1.1.16** · Node.js **18+** · [MIT](LICENSE)
 Sie brauchen zwei Dinge:
 
 1. Einen pfx-API-Key. Sie erhalten ihn auf [mcp.pfx.ch](https://mcp.pfx.ch).
-2. Die REST-Zugangsdaten Ihres Proffix: Adresse, Port (meist `11011`), Datenbank, Benutzer und Passwort oder Login-Token.
+2. Die REST-Zugangsdaten Ihres Proffix: Adresse, Port (bei Installation der Proffix-REST-API-Instanz festgelegt), Datenbank, Benutzer und Passwort oder Login-Token.
 
 Verbinden Sie einen Client und versuchen Sie: «Zeige Adressen aus Zürich.»
 
@@ -56,7 +56,7 @@ Bei der Installation kann eine Warnung erscheinen. Was die Bridge tut, steht in 
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-passwort",
         "PROFFIX_URL": "https://ihr-proffix.example",
-        "PROFFIX_PORT": "11011",
+        "PROFFIX_PORT": "IHR_PORT",
         "PROFFIX_DATABASE": "IHRE_DB",
         "RESPONSE_FORMAT": "json"
       }
@@ -83,7 +83,7 @@ Die lokale Bridge spricht auch den Go-Dienst an. URL und optional Lizenz setzen;
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-passwort",
         "PROFFIX_URL": "https://ihr-proffix.example",
-        "PROFFIX_PORT": "11011",
+        "PROFFIX_PORT": "IHR_PORT",
         "PROFFIX_DATABASE": "IHRE_DB"
       }
     }
@@ -114,7 +114,7 @@ Die eigenen Schritte von ChatGPT stehen auf der [Client-Seite](https://mcp.pfx.c
 | --- | --- |
 | API-Key | Von [mcp.pfx.ch](https://mcp.pfx.ch). Die Bridge sendet `Authorization: Bearer <key>`. In Claude Desktop nur den Key eintragen. |
 | `PROFFIX_URL` | Adresse Ihres Proffix |
-| `PROFFIX_PORT` | REST-Port, meist `11011` |
+| `PROFFIX_PORT` | REST-Port Ihrer Proffix-REST-API-Instanz (bei Installation festgelegt) |
 | `PROFFIX_DATABASE` | Datenbank / Mandant |
 | `PROFFIX_USERNAME` | Benutzer. Leer, wenn Sie einen Login-Token nutzen. |
 | `PROFFIX_PASSWORD` | Passwort oder Login-Token |

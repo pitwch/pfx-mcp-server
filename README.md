@@ -17,7 +17,7 @@ Version **1.1.16** · Node.js **18+** · [MIT](LICENSE)
 You need two things:
 
 1. A pfx API key. Get it at [mcp.pfx.ch](https://mcp.pfx.ch).
-2. The REST login of your Proffix: address, port (usually `11011`), database, user, and password or login token.
+2. The REST login of your Proffix: address, port (set when the Proffix REST API instance was installed), database, user, and password or login token.
 
 Connect one client below, then try: “Show addresses in Zurich.”
 
@@ -56,7 +56,7 @@ Use [mcp-http-bridge.js](mcp-http-bridge.js) from this repository. More clients:
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-password",
         "PROFFIX_URL": "https://your-proffix.example",
-        "PROFFIX_PORT": "11011",
+        "PROFFIX_PORT": "YOUR_PORT",
         "PROFFIX_DATABASE": "YOUR_DB",
         "RESPONSE_FORMAT": "json"
       }
@@ -83,7 +83,7 @@ Point the local bridge at your Go instance. Use the instance `apiKey`; set `PFX_
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-password",
         "PROFFIX_URL": "https://your-proffix.example",
-        "PROFFIX_PORT": "11011",
+        "PROFFIX_PORT": "YOUR_PORT",
         "PROFFIX_DATABASE": "YOUR_DB"
       }
     }
@@ -114,7 +114,7 @@ ChatGPT’s own setup steps are on [the client page](https://mcp.pfx.ch/ai-clien
 | --- | --- |
 | API key | From [mcp.pfx.ch](https://mcp.pfx.ch). The bridge sends `Authorization: Bearer <key>`. In Claude Desktop, enter the key only. |
 | `PROFFIX_URL` | Address of your Proffix |
-| `PROFFIX_PORT` | REST port, usually `11011` |
+| `PROFFIX_PORT` | REST port of your Proffix REST API instance (chosen at install) |
 | `PROFFIX_DATABASE` | Database / company |
 | `PROFFIX_USERNAME` | User. Empty when you use a login token. |
 | `PROFFIX_PASSWORD` | Password or login token |

@@ -29,7 +29,7 @@
     },
     "proffix_port": {
       "title": "Proffix API Port",
-      "description": "Proffix REST API Port"
+      "description": "Port Ihrer Proffix-REST-API-Instanz (bei Installation festgelegt)"
     },
     "proffix_database": {
       "title": "Proffix Datenbank",

@@ -15,7 +15,7 @@ Der pfx-MCP-API-Key ist Pflicht. Es gibt keinen Zugang ohne Key.
 
 1. Wenn keine pfx-Tools da sind oder ein Aufruf 401/403 liefert, hier stoppen und zur Plugin-Konfiguration schicken:
    - API-Key von https://mcp.pfx.ch (nur der Key, ohne `Bearer`; die Bridge setzt das selbst)
-   - Proffix-Benutzer, Passwort, URL, Port (Standard 11011), Datenbank
+   - Proffix-Benutzer, Passwort, URL, Port (der bei Installation der REST-API-Instanz gewählte Port), Datenbank
 2. Key und Passwort nie im Chat verlangen und nie wiederholen.
 3. Key, Datenbank und `listeNr` nie erfinden.
 
