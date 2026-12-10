@@ -16,8 +16,8 @@ Diese Warnung erscheint, weil der MCP Server:
 #### Was macht der Server wirklich?
 
 Der pfx MCP Server (lokale Bridge in diesem Repo):
-- **Verbindet** sich nur mit `mcp.pfx.ch`
-- **Leitet** API-Key und Proffix-Credentials als HTTP-Header an mcp.pfx.ch weiter
+- **Verbindet** sich mit der konfigurierten MCP-URL (Standard `https://mcp.pfx.ch/api/server`, optional Self-hosted)
+- **Leitet** API-Key, Proffix-Credentials und optional `X-Pfx-License` als HTTP-Header weiter
 - **Speichert keine Geschäftsdaten** lokal
 - **Liest keine lokalen Dateien** ausser dem Script selbst
 - **Schreibt** standardmässig nur nach stderr; optional in eine Log-Datei, wenn `PFX_MCP_LOG_FILE` gesetzt ist
@@ -63,8 +63,8 @@ This warning appears because the MCP server:
 #### What does the server actually do?
 
 The pfx MCP server (local bridge in this repo):
-- **Connects** only to `mcp.pfx.ch`
-- **Forwards** API key and Proffix credentials as HTTP headers to mcp.pfx.ch
+- **Connects** to the configured MCP URL (default `https://mcp.pfx.ch/api/server`, or self-hosted)
+- **Forwards** API key, Proffix credentials, and optional `X-Pfx-License` as HTTP headers
 - **Stores no business data** locally
 - **Reads no local files** except the script itself
 - **Writes** to stderr by default; optional file log only if `PFX_MCP_LOG_FILE` is set
