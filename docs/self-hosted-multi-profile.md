@@ -1,6 +1,6 @@
 # Self-hosted Multi-Mandant: Datenmodell & MCP-Contract
 
-Status: **Draft** · Zielgruppe: Backend Self-hosted / Treuhand (100+ Mandanten)  
+Status: **Accepted (v1 decisions locked)** · Zielgruppe: Backend Self-hosted Go (`pitw/mcp-proffix`) / Treuhand (100+ Mandanten)  
 Kompatibel mit dem gehosteten Profil-Modell auf `mcp.pfx.ch` (ChatGPT/OAuth).
 
 Dieses Dokument spezifiziert, wie Self-hosted **dieselbe Multi-Profil-Abstraktion** wie Hosted bekommt — ohne N MCP-Server-Einträge im Client.
@@ -92,12 +92,26 @@ Gemeinsame Host-/Login-Basis, wenn viele Mandanten dieselbe Instanz und denselbe
 | Feld | Typ | Beschreibung |
 | --- | --- | --- |
 | `id` | `string` | `sec_…` |
-| `ciphertext` | `bytes` | Passwort oder Login-Token, verschlüsselt at rest |
-| `keyId` | `string` | KMS-/Master-Key-Version |
+| `ciphertext` | `bytes` | Envelope: AES-256-GCM (DEK + Payload), analog Hosted |
+| `keyId` | `string` | KEK-Version (`v1`, …) für Rotation |
 | `kind` | `"password" \| "login_token"` | |
 | `createdAt` / `rotatedAt` | `number` | |
 
 Secrets werden **nie** in Tool-Responses, Logs oder `list_*`-Ergebnissen ausgegeben.
+
+#### Secret-at-rest (Entscheidung)
+
+**Empfehlung / v1-Standard:** dieselbe Envelope-Crypto wie Hosted ChatGPT-Profile:
+
+- Pro Secret: zufällige DEK, Payload mit AES-256-GCM, DEK mit KEK gewrappt.
+- KEK: 32 Byte, **nicht** in SQLite. Quelle (Priorität): Env `PFX_MCP_PROFILE_KEY` (Base64) → Datei `PFX_MCP_PROFILE_KEY_FILE` / Config `profileKeyFile` → Dev-only Fallback nur mit explizitem Local-Dev-Flag.
+- Parität zu `CHATGPT_MCP_PROFILE_KEY` auf mcp.pfx.ch (`SECURITY.md` im Backend-Repo).
+- SQLite speichert nur Ciphertext + `keyId`.
+- Key-Rotation: neuer `keyId`, Re-wrap oder Re-encrypt im Admin-Job; alter KEK bis Migration behalten.
+
+**Nicht** für v1: Vault/KMS-Pflicht, DPAPI-only (Windows-only würde Linux/macOS-Selfhost brechen), Klartext in `pfx-mcp.json`.
+
+Später optional: OS-Keychain oder externer KMS hinter demselben `keyId`-Interface.
 
 ### 3.4 `McpSession` (Multi-User Self-host)
 
@@ -299,9 +313,9 @@ Response:
 
 **Agent-Guidance (Tool-Description):** Bei unklarem Mandanten zuerst suchen, dann `set_active_profile` — nie raten.
 
-#### `import_connection_profiles` (P0, Admin / privileged)
+#### `import_connection_profiles` — **nicht** im MCP-Tool-Surface
 
-Bulk-Upsert. **Nicht** für Enduser-Chat gedacht, wenn der Assistent untrusted ist — in Self-host oft nur mit Admin-Scope.
+Bulk-Upsert läuft **nur** über Admin-HTTP (`POST /admin/profiles/import`), nicht als LLM-Tool. Begründung: Treuhand-Import darf nicht versehentlich aus dem Chat getriggert werden.
 
 ```json
 {
@@ -469,20 +483,25 @@ Falsch: Write ohne Active-Check auf Demo/DEMODB.
 
 ---
 
-## 11. Offene Entscheidungen
+## 11. Entscheidungen (locked)
 
-| Frage | Optionen | Vorschlag |
-| --- | --- | --- |
-| Import im Chat-Tool-Surface? | Ja mit Admin-Scope / nur Admin-HTTP | Nur Admin-HTTP + optional privileged Tool |
-| Soft- vs Hard-Delete | `disabled` / hard | Soft default, hard Admin |
-| Template-Pflicht bei Treuhand? | Ja / nein | Empfohlen, nicht erzwungen |
-| Max compare | 5 / 10 / 20 | 10 |
-| list truncate ab | 20 / 25 / 50 | 25 |
+| Thema | Entscheidung |
+| --- | --- |
+| Import | Nur Admin-HTTP (+ CSV), **kein** MCP-Chat-Tool |
+| Delete | Soft default (`disabled`); Hard-Delete nur Admin |
+| Template bei Treuhand-Import | Empfohlen, nicht erzwungen |
+| compare max | 10 |
+| list truncate ab | 25 |
+| Persistenz | SQLite (Single-Node Selfhost) |
+| Secret-at-rest | AES-256-GCM Envelope + KEK aus Env/Datei (`PFX_MCP_PROFILE_KEY`), Parität Hosted |
+| Backend-Repo | [gitlab.com/pitw/mcp-proffix](https://gitlab.com/pitw/mcp-proffix) (`go/`) |
 
 ---
 
 ## Referenzen
 
 - Öffentliche Bridge: [`mcp-http-bridge.js`](../mcp-http-bridge.js) (eine `PROFFIX_*`-Verbindung)
+- Self-hosted Go: `pitw/mcp-proffix` → `go/` (heute: Credentials pro Request via `X-Proffix-*`)
+- Hosted Profile-Crypto: `CHATGPT_MCP_PROFILE_KEY`, Tabelle `connection_profiles` (Migration `002_oauth_profiles.sql`)
 - Hosted Profile-Tools: `list_connection_profiles`, `set_active_profile`, `call_on_profile`, …
 - Client-Setup: [mcp.pfx.ch/ai-clients.html](https://mcp.pfx.ch/ai-clients.html)
