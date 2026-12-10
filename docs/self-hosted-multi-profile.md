@@ -454,6 +454,11 @@ Empfehlung Self-hosted Deploy (nach Profile-Store):
 node mcp-http-bridge.js http://127.0.0.1:9080/api/server
 # optional: PFX_LICENSE=… wenn der Go-Prozess keine Lizenzdatei hat
 # Keine PROFFIX_* nötig, sobald Profile-Store aktiv ist
+# Gruppen-Scope (viele Profile auf dem Server, Sicht pro MCP-Verbindung):
+#   PFX_PROFILE_GROUPS=Nord,Sued
+#   PFX_PROFILE_GROUPS_EXCLUDE=Demo,Test
+# → Header X-Pfx-Profile-Groups / X-Pfx-Profile-Groups-Exclude
+# Tools list/search akzeptieren zusätzlich groups / excludeGroups.
 ```
 
 ---

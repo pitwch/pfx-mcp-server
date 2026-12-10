@@ -80,6 +80,8 @@ Die lokale Bridge spricht auch den Go-Dienst an. URL und optional Lizenz setzen;
       "env": {
         "HTTP_AUTHORIZATION": "Bearer LOKALER_API_KEY",
         "PFX_LICENSE": "pfx1.…",
+        "PFX_PROFILE_GROUPS": "Nord,Sued",
+        "PFX_PROFILE_GROUPS_EXCLUDE": "Demo",
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-passwort",
         "PROFFIX_URL": "https://ihr-proffix.example",
