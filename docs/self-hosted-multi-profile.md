@@ -207,6 +207,7 @@ Setzt Session-`activeProfileId`. Disabled-Profile → `profile_disabled`.
 ```
 
 Öffnet Secure Connect / Admin-Flow. **Keine** API-Keys/Passwörter als Args.  
+Selfhost Go: bei `profilesConnectCreate` → `{ status: "connect_required", url: "/connect?t=…" }` (One-Time-Token); sonst Admin-UI-Hinweis. Optional `adminApiKey` für Catalog-Writes.  
 Optional (Admin-only, nicht Chat): strukturierter Create über Admin-API — siehe §5.
 
 #### `update_connection_profile`
