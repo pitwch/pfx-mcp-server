@@ -80,6 +80,8 @@ Point the local bridge at your Go instance. Use the instance `apiKey`; set `PFX_
       "env": {
         "HTTP_AUTHORIZATION": "Bearer LOCAL_API_KEY",
         "PFX_LICENSE": "pfx1.…",
+        "PFX_PROFILE_GROUPS": "Nord,Sued",
+        "PFX_PROFILE_GROUPS_EXCLUDE": "Demo",
         "PROFFIX_USERNAME": "rest-user",
         "PROFFIX_PASSWORD": "rest-password",
         "PROFFIX_URL": "https://your-proffix.example",
@@ -170,6 +172,8 @@ The bridge reads JSON-RPC from stdin and `POST`s each message to the server URL.
 ```bash
 node mcp-http-bridge.js https://mcp.pfx.ch/api/server
 ```
+
+Multiple companies (e.g. fiduciary / 100+ mandants): the bridge itself carries one `PROFFIX_*` connection. Multi-profile belongs in the backend — draft: [docs/self-hosted-multi-profile.md](docs/self-hosted-multi-profile.md).
 
 How to build the Claude Desktop package: [README-BUILD.md](README-BUILD.md).
 
