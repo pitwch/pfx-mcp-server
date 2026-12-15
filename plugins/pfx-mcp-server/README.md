@@ -14,3 +14,8 @@ claude plugin install pfx-mcp-server@pfx-mcp-server
 ```
 
 Node.js 18+ must be on PATH. This is a Claude Code marketplace, not the official Claude Directory.
+
+## Skills
+
+Only `skills/get-started/` (API-key + Proffix header setup). Domain workflows live on the
+MCP server (`prompts` / `resources`); do not add package Domain-Skills.

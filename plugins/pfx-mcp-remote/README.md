@@ -30,6 +30,11 @@ answers an unauthenticated request with 401 + WWW-Authenticate and publishes
     claude plugin marketplace add pitwch/pfx-mcp-server
     claude plugin install pfx-mcp-remote@pfx-mcp-server
 
+## Skills
+
+Only `skills/get-started/` (OAuth onboarding + first read). Domain workflows stay on
+the MCP server as `prompts` / `resources` — do not add package Domain-Skills.
+
 ## Local vs. remote
 
 - Remote (this plugin): OAuth, nothing stored locally — use this for the Claude
