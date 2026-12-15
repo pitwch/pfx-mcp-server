@@ -1,5 +1,7 @@
 # Building MCPB for Local Development/Debugging
 
+**Packaging rules:** ChatGPT store ZIP / listing is a **freeze zone** (approved connector — no casual endpoint or skill changes). Self-host stays classic `POST /api/server` via this bridge — do not add Streamable/OAuth to the public packaging story. Prefer documenting **two paths** (cloud OAuth vs local bridge) in the root README.
+
 ## Quick Start
 
 ```bash
@@ -30,9 +32,9 @@ That copies the canonical root `mcp-http-bridge.js` into `plugins/pfx-mcp-server
 
 ## How the Bridge Works
 
-`mcp-http-bridge.js` bridges:
+`mcp-http-bridge.js` (repo root is canonical; `npm run sync:bridge` copies into the plugin) bridges:
 
-- **stdio MCP clients** (Claude Desktop, Cursor, …) ↔ **HTTP MCP** at `mcp.pfx.ch`
+- **stdio MCP clients** (Claude Desktop, Cursor, …) ↔ **HTTP MCP** at `mcp.pfx.ch` **or** a self-hosted Go `…/api/server`
 
 ### Key Features
 

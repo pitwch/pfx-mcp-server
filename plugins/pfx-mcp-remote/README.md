@@ -37,7 +37,8 @@ the MCP server as `prompts` / `resources` — do not add package Domain-Skills.
 
 ## Local vs. remote
 
-- Remote (this plugin): OAuth, nothing stored locally — use this for the Claude
-  directory and for claude.ai.
-- Local bridge (pfx-mcp-server): stdio bridge with userConfig — keep for Claude
-  Desktop/Code users who prefer to configure the API key and Proffix credentials locally.
+- **Remote (this plugin):** OAuth on mcp.pfx.ch — Claude directory / claude.ai. **Cloud only.**
+- **Local bridge (`pfx-mcp-server`):** stdio + API key / Proffix fields; optional server URL for **self-hosted Go**.
+- **ChatGPT store plugin:** separate approved listing; also cloud OAuth — do not retarget to self-host.
+
+See the root [README](../../README.md) “Which path?” section.
