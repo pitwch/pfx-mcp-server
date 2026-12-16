@@ -9,7 +9,7 @@
     "url": "https://github.com/pitwch/pfx-mcp-server",
     "source": "github"
   },
-  "version": "1.1.16",
+  "version": "1.1.17",
   "remotes": [
     {
       "type": "streamable-http",
@@ -62,7 +62,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "1.1.16"
+      "version": "1.1.17"
     }
   ],
   "capabilities": {
