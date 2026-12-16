@@ -62,11 +62,13 @@ Dann: «Zeige Adressen aus Zürich.»
 ### Claude Desktop (MCPB)
 
 1. [pfx-mcp-server.mcpb](https://github.com/pitwch/pfx-mcp-server/releases/latest/download/pfx-mcp-server.mcpb) herunterladen.
-2. Claude → Einstellungen → Erweiterungen → Erweitert → Erweiterung installieren… → Datei wählen.
+2. Datei per Doppelklick öffnen oder ins Claude-Fenster ziehen. Alternativ: Einstellungen → Desktop-App → Erweiterungen «Verwalten» → Erweiterte Einstellungen → Erweiterung installieren… (ältere Versionen: Einstellungen → Erweiterungen → Erweitert) → Datei wählen.
 3. API-Key und Proffix-Zugang eintragen (nur Key, ohne `Bearer`). Optional: **MCP Server URL** / **Selfhost-Lizenz** für Go im LAN.
 4. Claude neu starten.
 
 Installationswarnung: [SECURITY_INFO.md](SECURITY_INFO.md).
+
+`.mcpb` (früher `.dxt`) ist bei Anthropic weiterhin der unterstützte Weg für eine selbst installierte lokale Erweiterung. Veraltet ist nur der Eintrag im öffentlichen Erweiterungsverzeichnis: Es nimmt keine MCPB mehr an, lokale Server laufen dort über Plugins. Wir verteilen die Datei deshalb direkt über GitHub. Team-/Enterprise-Organisationen können `.mcpb`-Installationen sperren oder per Allowlist beschränken. Dann lädt der Organisations-Owner die Datei unter Organisationseinstellungen → Connectors → Desktop hoch, oder Sie nutzen Pfad **A** (Remote-Connector).
 
 ### Cursor, Gemini CLI und andere stdio-Clients
 

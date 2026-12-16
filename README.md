@@ -62,11 +62,13 @@ Then try: “Show addresses in Zurich.”
 ### Claude Desktop (MCPB)
 
 1. Download [pfx-mcp-server.mcpb](https://github.com/pitwch/pfx-mcp-server/releases/latest/download/pfx-mcp-server.mcpb).
-2. Claude → Settings → Extensions → Advanced → Install extension… → choose the file.
+2. Double-click the file or drag it into the Claude window. Or: Settings → Desktop app → Extensions "Manage" → Advanced settings → Install extension… (older versions: Settings → Extensions → Advanced) → choose the file.
 3. Enter API key and Proffix login (key only, no `Bearer`). Optional: **MCP Server URL** / **Selfhost License** for Go on LAN.
 4. Restart Claude.
 
 Install warning: [SECURITY_INFO.md](SECURITY_INFO.md).
+
+`.mcpb` (formerly `.dxt`) is still Anthropic's supported way to install a local extension yourself. Only the listing in the public extension directory is deprecated: it no longer accepts MCPB submissions, and local servers go through plugins there. We therefore distribute the file directly from GitHub. Team/Enterprise organizations can block `.mcpb` installs or restrict them with an allowlist; then an organization owner uploads the file under Organization settings → Connectors → Desktop, or you use path **A** (remote connector).
 
 ### Cursor, Gemini CLI, and other stdio clients
 
