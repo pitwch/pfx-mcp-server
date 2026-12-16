@@ -2,14 +2,14 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ch.pfx/mcp-server",
   "title": "Proffix Px5",
-  "description": "Connect AI assistants to Forterro Proffix Px5 via hosted mcp.pfx.ch (API key + Proffix headers). Self-host uses the local MCPB/stdio bridge against your Go instance — not this remote URL.",
+  "description": "Forterro Proffix Px5 for AI assistants via hosted mcp.pfx.ch. Self-host uses the local MCPB bridge.",
   "websiteUrl": "https://mcp.pfx.ch",
   "homepage": "https://mcp.pfx.ch",
   "repository": {
     "url": "https://github.com/pitwch/pfx-mcp-server",
     "source": "github"
   },
-  "version": "1.1.17",
+  "version": "1.1.18",
   "remotes": [
     {
       "type": "streamable-http",
@@ -62,7 +62,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "1.1.17"
+      "version": "1.1.18"
     }
   ],
   "capabilities": {
